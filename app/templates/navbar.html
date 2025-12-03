@@ -1,0 +1,43 @@
+<div class="navbar">
+          <ul role="menu-bar">
+          <li role="menu-item" tabindex="0" aria-haspopup="true">
+          <!-- horseshoe crab icon -->
+          <img height=16 src="../static/horseshoe_crab.png">
+              <ul role="menu">
+                  <li role="menu-item"><a href="https://www.guthib.com">Site source</a></li>
+                  <li role="menu-item" class="divider"><a href="#darkmode">Lights out!</a></li>
+                  <li role="menu-item"><a href="#poweroff">Power Off</a></li>
+              </ul>
+          </li>
+
+      <li role="menu-item" tabindex="0" aria-haspopup="false">
+          <!-- home -->
+          <a href="{{ url_for('index') }}">crabeater.ink</a>
+      </li>
+
+      <li role="menu-item" tabindex="0" aria-haspopup="false">
+          <!-- gallery -->
+          <a href="#">Gallery</a>
+      </li>
+
+      <li role="menu-item" tabindex="0" aria-haspopup="false">
+          <!-- blog -->
+          <a href="#">Blog</a>
+      </li>
+
+      <li role="menu-item" tabindex="0" aria-haspopup="true">
+      <!-- meta -->
+          Meta
+          <ul role="menu">
+              <li role="menu-item"><a href="#">Admin</a></li>
+              {% if current_user.is_anonymous %}
+              <li role="menu-item"><a href="{{ url_for('login') }}">Log in</a></li>
+              {% else %}
+              <li role="menu-item"><a href="{{ url_for('logout') }}">Log out</a></li>
+              {% endif %}
+          </ul>
+    </li>
+    <h1 class="navbar-time"></h1>
+
+    </ul>
+ </div>

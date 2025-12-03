@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="alert-box outer-border" style="width:30rem;">
+	<div class="inner-border">
+	<div class="alert-contents" style="padding-left: 30px; padding-right:20px;">
+		<section class="field-row" style="justify-content: flex-start">
+			<div class="square"></div>
+			<p class="alert-text" style="padding-left:10px;">HEY! You need to be logged in to do that.</p>
+        </section>
+        <form action="" method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <p>
+                {{ form.username.label }}<br>
+                {{ form.username(size=32) }}
+                {% for error in form.username.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </p>
+            <p> {{ form.password.label }}<br>
+                {{ form.password(size=32) }}
+                {% for error in form.password.errors %}
+                <span>{{ error }}</span>
+                {% endfor %}
+            </p>
+            <p>{{ form.submit() }}</p>
+        </form>
+    </div>
+    </div>
+</div>
+{% endblock %}

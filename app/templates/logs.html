@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% for log in logs %}
+<div class="alert-box outer-border" style="width:30rem;">
+	<div class="inner-border">
+	<div class="alert-contents" style="padding-left: 30px; padding-right:20px;">
+		<section class="field-row" style="justify-content: flex-start">
+			<p class="alert-text" style="padding-left:10px;">{{ log.author }} asked:</p>
+        </section>
+        <p>{{ log.message }}</p>
+         </div>
+    </div>
+</div>
+{% endfor %}
+   
+{% endblock %}

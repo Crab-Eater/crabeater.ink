@@ -1,0 +1,21 @@
+<div id="askbox" class="askbox window">
+    <div class="title-bar">
+		<button type="button" aria-label="Close" class="Close" onclick="document.getElementById('askbox').style.display = 'None';"></button>
+		<h1 class="title">Askbox</h1>
+	</div>
+	<div class="separator"></div>
+	
+	<div class="window-pane">
+    <h1>Ask me anything, or shoot me a drawing request!</h1>
+    <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.message(placeholder="Enter a message.") }}
+        </p>
+        <p>
+            Your name (optional):<br>
+            {{ form.author }}
+        </p>
+        <p>{{ form.submit() }}</p>
+</div>
+</div>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="static/styles/index.css">
+{% endblock %}
+{% block content %}
+<div class="self-portrait window" style="width: 390px;">
+	<div class="title-bar">
+		<h1 class="title">crabeater.png</h1>
+	</div>
+	<div class="separator"></div>
+	<img height=550 class="self" src="../static/icecream.png">
+</div>
+
+<div class="content-container">
+    <div class="kani-face-icon">
+        <img width=256 src="../static/anim_spr_kani_face.gif">
+    </div>
+    <div class="button-container">
+        <button class="aboutbtn btn" onclick="document.getElementById('about').style.display = 'block';">About</button>
+        <button class="askboxbtn btn" onclick="document.getElementById('askbox').style.display = 'block';">Askbox</button>
+        <button class="projectsbtn btn" onclick="document.getElementById('projects').style.display = 'block';">Projects</button>
+        <button class="linksbtn btn" onclick="document.getElementById('links').style.display = 'block';">Links</button>
+    </div>
+</div>
+
+{% include 'about.html' %}
+{% include 'askbox.html' %}
+{% include 'projects.html' %}
+{% include 'links.html' %}
+
+<script src="static/scripts/index.js"></script>
+{% endblock %}

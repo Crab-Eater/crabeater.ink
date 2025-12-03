@@ -1,0 +1,67 @@
+* {
+    box-sizing: border-box;
+}
+
+.self-portrait {
+    position: relative;
+    left: 50px;
+    top: 50px;
+}
+
+.about, .projects, .links {
+    width: 60%;
+    clear: both;
+    display: none;
+    z-index: 10;
+    position: absolute;
+    max-width: fit-content;
+    margin-inline: auto;
+    left: 20%;
+    top: 20%;
+}
+
+.askbox {
+    width: 40%;
+    clear: both;
+    display: none;
+    z-index: 10;
+    position: absolute;
+    max-width: fit-content;
+    margin-inline: auto;
+    left: 30%;
+    top: 30%;
+}
+
+.about {
+    height: 550px;
+}
+
+.kani-face-icon {
+    position: absolute;
+    left: 60%;
+    top: 36%;
+}
+
+.aboutbtn {
+    position: absolute;
+    left: 65.5%;
+    top: 30%;
+}
+
+.linksbtn {
+    position: absolute;
+    left: 65.5%;
+    top: 71%;
+}
+
+.askboxbtn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+
+.projectsbtn {
+    position: absolute;
+    left: 81%;
+    top: 50%;
+}
