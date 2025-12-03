@@ -47,7 +47,7 @@ class GalleryPost(db.Model):
 class AskboxPost(db.Model):
     id: so.Mapped[int] = so.mapped_column(primary_key=True)
     message: so.Mapped[str] = so.mapped_column(sa.String(512))
-    author: so.Mapped[Optional[str]] = so.mapped_column(sa.String(32))
+    author: so.Mapped[Optional[str]] = so.mapped_column(sa.String(32), default="Anonymous")
 
     def __repr__(self):
         return '<Askbox Post {}>'.format(self.message)

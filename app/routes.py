@@ -6,12 +6,13 @@ from app.models import User, AskboxPost
 import sqlalchemy as sa
 
 
-@app.route('/')
-@app.route('/index')
+@app.route('/', methods=['GET', 'POST'])
+@app.route('/index', methods=['GET', 'POST'])
 def index():
     form = AskboxForm()
     if form.validate_on_submit():
-        ask = AskboxPost(message=form.message.data, author=form.author.data)
+        author = form.author.data if form.author.data else "Anonymous"
+        ask = AskboxPost(message=form.message.data, author=author)
         db.session.add(ask)
         db.session.commit()
         flash("Submission received. Thank you!")
@@ -48,4 +49,5 @@ def logout():
 @app.route('/logs')
 @login_required
 def logs():
-    return render_template("logs.html", title="Logs")
+    posts = db.session.query(AskboxPost).all()
+    return render_template("logs.html", title="Logs", posts=posts)
