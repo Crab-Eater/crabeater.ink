@@ -26,25 +26,6 @@ Array.from(windows).forEach(win => {
     });
 });
 
-// if more than one window is currently displayed, mark background windows as inactive
-function updateWindowFocus() {
-    const visibleWindows = Array.from(windows).filter(win => win.style.display !== 'none');
-    visibleWindows.forEach((win, index) => {
-        if (index === visibleWindows.length - 1) {
-            win.classList.add('active');
-        } else {
-            win.classList.remove('active');
-        }
-    });
-}
-
-Array.from(windows).forEach(win => {
-    win.addEventListener('mousedown', updateWindowFocus);
-});
-
-// initial call to set focus correctly
-updateWindowFocus();
-
 // prevent text selection during drag
 document.addEventListener('selectstart', (e) => {
     if (Array.from(windows).some(win => win.style.zIndex == 1000)) {

@@ -22,14 +22,14 @@
 
       <li role="menu-item" tabindex="0" aria-haspopup="false">
           <!-- blog -->
-          <a href="#">Blog</a>
+          <a href="{{ url_for('blog') }}">Blog</a>
       </li>
 
       <li role="menu-item" tabindex="0" aria-haspopup="true">
       <!-- meta -->
           Meta
           <ul role="menu">
-              <li role="menu-item"><a href="#">Admin</a></li>
+              <li role="menu-item"><a href="{{ url_for('admin.index') }}">Admin</a></li>
               {% if current_user.is_anonymous %}
               <li role="menu-item"><a href="{{ url_for('login') }}">Log in</a></li>
               {% else %}

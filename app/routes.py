@@ -2,7 +2,7 @@ from flask import render_template, flash, redirect, url_for, request
 from flask_login import current_user, login_user, logout_user, login_required
 from app import app, db
 from app.forms import LoginForm, AskboxForm
-from app.models import User, AskboxPost
+from app.models import User, AskboxPost, BlogPost
 import sqlalchemy as sa
 
 
@@ -49,5 +49,11 @@ def logout():
 @app.route('/logs')
 @login_required
 def logs():
-    posts = db.session.query(AskboxPost).all()
-    return render_template("logs.html", title="Logs", posts=posts)
+    logs = db.session.query(AskboxPost).all()
+    return render_template("logs.html", title="Logs", logs=logs)
+
+@app.route('/blog')
+def blog():
+    posts = db.session.query(BlogPost).order_by(BlogPost.timestamp.desc()).all()
+    return render_template("blog.html", title="Blog", posts=posts)
+
